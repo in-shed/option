@@ -1,5 +1,6 @@
 #include "instruments/europeanoption.hpp"
 #include "pricingengines/blackformula.hpp"
+#include "statistics/normal.hpp"
 #include <cmath>
 
 namespace option {
@@ -18,7 +19,7 @@ double BlackFormula::price(const EuropeanOption& o) const {
     double D1 = d1(o);
     double D2 = d2(o);
 
-    using math::normal_cdf;
+    using statistics::normal_cdf;
 
     if (o.type == OptionType::Call) {
         return o.S * normal_cdf(D1)
@@ -28,39 +29,4 @@ double BlackFormula::price(const EuropeanOption& o) const {
              - o.S * normal_cdf(-D1);
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

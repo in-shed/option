@@ -11,7 +11,7 @@ int main() {
         .type = option::OptionType::Call
     };
 
-    option::BlackScholesPricer model;
+    option::BlackFormula formula;
 
-    std::cout << model.price(opt) << "\n";
+    std::cout << formula.price(opt) << "\n";
 }

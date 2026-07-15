@@ -1,3 +1,7 @@
+#pragma once
+
+namespace option {
+    
 enum class OptionType {
     Call,
     Put
@@ -11,3 +15,4 @@ struct EuropeanOption {
     double sigma; // volatility
     OptionType type; // Option type
 };
+}
